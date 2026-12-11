@@ -265,6 +265,8 @@
       #lightbox { padding: 1.5rem; }
       #lightbox-close { top: 1rem; right: 1rem; }
     }
+    .proj-video { aspect-ratio: 16/9; align-self: center; }
+    .proj-video iframe { width: 100%; height: 100%; border: 0; display: block; }
     .proj-demo-label {
       position: absolute; bottom: 0.8rem; left: 0.8rem;
       font-size: 0.58rem; letter-spacing: 0.14em;
@@ -495,7 +497,7 @@
     <div class="cta-row">
       <a href="#projects" class="btn btn-p">My Work</a>
       <a href="#about" class="btn">About Me</a>
-      <a href="LuisGonzalezNovember2026.pdf" target="_blank" class="btn">Resume ↗</a>
+      <a href="LuisGonzalezDecember2026.pdf" target="_blank" class="btn">Resume ↗</a>
     </div>
   </div>
 
@@ -516,7 +518,7 @@
       <div class="about-right">
         <div class="about-text">
           <p class="reveal d1">I'm <strong>Luis Gonzalez</strong>, a software engineer and CS graduate of Brooklyn College with a B.S. in Computer Science.</p>
-          <p class="reveal d2">I'm currently building a full-stack procurement platform at Design Implementation Group, replacing the company's Excel-based workflow end to end: pricing, ordering, and delivery tracking, with a phone-first workflow for our outside warehouses and role-based access enforced at the database level. I've also built BigQuery dashboards during a software engineering internship, built an AI-powered speed reading PWA, developed a 2D accessibility awareness game presented at CIS Day 2026, and co-organized Brooklyn College's first in-person hackathon.</p>
+          <p class="reveal d2">I built and maintain the full-stack procurement platform my team at Design Implementation Group uses every day, replacing the company's Excel-based workflow: pricing, proposals, ordering, and delivery tracking, with a receiving workflow for our outside warehouses and role-based access enforced at the database level. I've also built BigQuery dashboards during a software engineering internship, built an AI-powered speed reading PWA, developed a 2D accessibility awareness game presented at CIS Day 2026, and co-organized Brooklyn College's first in-person hackathon.</p>
           <p class="reveal d3">I have a passion for algorithms, data structures, and building tools that are genuinely useful. Outside of code I love going to the gym, practicing MMA, and playing Street Fighter 6.</p>
         </div>
         <div class="about-meta reveal d2">
@@ -542,14 +544,13 @@
     <!-- DIG Procurement System -->
     <div class="proj-card reveal d1">
       <div class="proj-card-inner">
-        <div class="proj-demo">
-          <img src="assetsPortfolio/demoDIGProcurement.gif" alt="DIG Procurement System walkthrough — creating a project, pricing a line item, and generating a client proposal"/>
-          <span class="proj-demo-label">Product Walkthrough</span>
+        <div class="proj-demo proj-video">
+          <iframe src="https://www.youtube-nocookie.com/embed/jhC_CvjWY_0?rel=0" title="DIG Procurement System walkthrough (6 minutes, demo data)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <div class="proj-info">
-          <div class="proj-tag">Full-Stack Platform · 5 of 7 Phases Complete</div>
+          <div class="proj-tag">Full-Stack Platform · In Daily Use</div>
           <div class="proj-card-name">DIG Procurement System</div>
-          <div class="proj-card-desc">A full-stack platform replacing a commercial interior design firm's Excel-based procurement workflow end to end: pricing, client proposals, ordering, and delivery tracking. Outside warehouses record deliveries from their phones, with photos, and each one sees only its own work, enforced in the database. Built with AI-assisted development; every requirement validated against real company documents, and 377 database checks proven to fail when a rule breaks.</div>
+          <div class="proj-card-desc">A full-stack platform my team uses every day on live client projects, replacing a commercial interior design firm's Excel-based procurement workflow: pricing, client proposals, ordering, delivery tracking, and returns. An outside warehouse company records deliveries in it, and each warehouse sees only its own work and never a price, enforced in the database. Built with AI-assisted development (Claude Code); every requirement validated against real company documents, and 576 database checks, each new one mutation-tested to prove it fails when its rule breaks. The walkthrough uses made-up demo data.</div>
           <div class="proj-pills">
             <span class="pill">Next.js</span>
             <span class="pill">TypeScript</span>
@@ -558,6 +559,7 @@
             <span class="pill">Row-Level Security</span>
             <span class="pill">Mutation Testing</span>
             <span class="pill">Vercel</span>
+            <span class="pill">Claude Code</span>
           </div>
           <span style="font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--dim); align-self:flex-start;">Internal company tool — source private</span>
         </div>
@@ -622,7 +624,7 @@
         <div class="proj-info">
           <div class="proj-tag">Open Source · May 2025</div>
           <div class="proj-card-name">BC CS Club Website</div>
-          <div class="proj-card-desc">Open-sourced the Brooklyn College CS Club platform. Built a live room-status feature for the e-board and a resources hub used by 900+ CS students to find tutoring and study materials.</div>
+          <div class="proj-card-desc">Contributed to the open-source Brooklyn College CS Club website, launching a resources page that centralizes tutoring and study materials for 900+ CS students.</div>
           <div class="proj-pills">
             <span class="pill">TypeScript</span>
             <span class="pill">Tailwind CSS</span>
@@ -652,12 +654,11 @@
           <div class="exp-role">Software Engineer</div>
           <div class="exp-org">Design Implementation Group — Brooklyn, NY</div>
           <ul class="exp-bullets">
-            <li>Building a full-stack web application (Next.js, TypeScript, PostgreSQL/Supabase, Vercel) with AI-assisted development (Claude Code) to replace the company's Excel/Dropbox procurement workflow; authored the requirements, technical design, and an 86-entry decision log, validating requirements against real vendor quotes, proposals, and material lists.</li>
-            <li>Designed the access model in PostgreSQL (Row-Level Security, column-level grants, scoped views, Storage policies) so pricing stays hidden from restricted roles and each outside warehouse partner sees only its own deliveries, even through direct API requests; closed an error-message data leak with security-barrier views.</li>
-            <li>Wrote the design doc for receiving partial deliveries and returns, then delivered it as a phone-first warehouse workflow (quantity-based receipts, damage tracking, photo capture, return pickups), tested end to end on a phone with a warehouse account.</li>
-            <li>Implemented the pricing engine (inline and overhead-and-profit modes, a cost-plus markup helper, shared tax rate, shipping, tariff, margin), reproducing real proposals to the cent; built multi-step workflows (order creation, receipts, item replacement that keeps the client's approved price) as single transactions.</li>
-            <li>Grew the database test suite from 91 to 377 checks, using mutation testing to prove each check can fail; found and fixed issues including an open self-signup path, magic links defeated by email link-scanning, and a test silently blind to null values.</li>
-            <li>Audited the system against mass assignment with crafted API requests: confirmed outside users and warehouses were locked out, and closed 5 privilege gaps for internal roles in the database, including a way to un-approve a proposal and change its client price.</li>
+            <li>Replaced the company's Excel/Dropbox procurement workflow with a full-stack web app (Next.js, TypeScript, PostgreSQL/Supabase, Vercel) used daily on live client projects, saving an estimated 3+ hours per project, by writing the requirements and data model and building it with Claude Code, reviewing every change.</li>
+            <li>Kept pricing hidden from warehouse and client views and each warehouse's data isolated with PostgreSQL row-level security, column grants, and security-barrier views; audits closed 5 privilege gaps and 8 role checks that would have let a new user role act as staff.</li>
+            <li>Built the receiving and returns workflow now live with an outside warehouse company, recording each delivery (pieces, cartons, damage) as one database transaction and keeping corrections and voids instead of deletes.</li>
+            <li>Computed proposal totals in the database (inline and overhead-and-profit pricing, shipping, tax, tariffs, extra charges, margin) so the app reads money instead of recalculating it, and built multi-step workflows such as item replacement that keeps the client's approved price as single transactions.</li>
+            <li>Grew database tests from 91 to 576 checks (plus 416 unit tests), mutation-testing each new check to prove it fails when its rule breaks, and rehearsed migrations against production in rolled-back transactions with before/after snapshots.</li>
           </ul>
         </div>
       </div>
@@ -788,7 +789,7 @@
     <a href="mailto:lu.gonzalezxv@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/luis-gonzalez-148354272" target="_blank">LinkedIn</a>
     <a href="https://github.com/lu-syn" target="_blank">GitHub</a>
-    <a href="LuisGonzalezNovember2026.pdf" target="_blank">Resume</a>
+    <a href="LuisGonzalezDecember2026.pdf" target="_blank">Resume</a>
   </div>
 </footer>
 
